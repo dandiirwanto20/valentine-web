@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💘 Valentine Special - Untuk Kalian Berdua</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-hearts" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <h1>💘 Valentine Special</h1>
+    <p>Pilih salah satu, atau coba semuanya!</p>
+    <nav class="nav-tabs">
+      <button type="button" data-section="compat">1️⃣ Love Compatibility</button>
+      <button type="button" data-section="quiz">2️⃣ Romantic Relationship Quality</button>
+      <button type="button" data-section="valentine">3️⃣ Be My Valentine?</button>
+      <button type="button" data-section="puzzle">4️⃣ Puzzle Foto</button>
+      <button type="button" data-section="escape">5️⃣ Escape Room</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- 1. Love Compatibility Test -->
+    <section id="section-compat" class="panel active">
+      <h2>💘 Love Compatibility Test</h2>
+      <form id="compat-form" class="card form-card">
+        <label>Nama kamu</label>
+        <input type="text" id="compat-name1" placeholder="Nama kamu" required />
+        <label>Nama pasangan</label>
+        <input type="text" id="compat-name2" placeholder="Nama pasangan" required />
+        <label>Tanggal jadian</label>
+        <input type="date" id="compat-date" required />
+        <button type="submit">Cek Kecocokan 💕</button>
+      </form>
+      <div id="compat-result" class="card result-card hidden">
+        <div class="love-score-wrap">
+          <p class="score-label">Love Score</p>
+          <p class="score-value"><span id="score-number">0</span>%</p>
+          <div class="progress-wrap">
+            <div class="progress-bar" id="compat-progress"></div>
+          </div>
+        </div>
+        <p class="reason" id="compat-reason"></p>
+        <div id="compat-low-score-gifs" class="compat-gifs hidden">
+          <img src="assets/2.gif" alt="" class="compat-gif" />
+          <img src="assets/my-bini-jarvis.gif" alt="" class="compat-gif" />
+        </div>
+        <div class="result-actions">
+          <button type="button" id="share-result">📷 Simpan / Share Gambar</button>
+        </div>
+        <canvas id="share-canvas" class="hidden"></canvas>
+      </div>
+      <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+    </section>
+
+    <!-- 2. Romantic Relationship Quality -->
+    <section id="section-quiz" class="panel">
+      <h2>💕 Romantic Relationship Quality</h2>
+      <div id="quiz-start" class="card">
+        <p>Cek kualitas hubungan romantis kamu berdasarkan pilihan sehari-hari. Siap?</p>
+        <button type="button" id="quiz-start-btn">Mulai Cek 💕</button>
+      </div>
+      <div id="quiz-game" class="hidden">
+        <p class="quiz-progress" id="quiz-progress"></p>
+        <div class="card quiz-card">
+          <h3 id="quiz-question"></h3>
+          <div id="quiz-options"></div>
+        </div>
+      </div>
+      <div id="quiz-result" class="card result-card hidden">
+        <h3>Skor Kualitas Hubungan</h3>
+        <p class="quiz-score-display"><span id="quiz-score-number">0</span>/100</p>
+        <p class="quiz-score-label" id="quiz-score-label"></p>
+        <div class="quiz-tips-wrap">
+          <h4>Cara menjaga hubungan lebih baik (menurut psikologi)</h4>
+          <ul id="quiz-tips-list" class="quiz-tips-list"></ul>
+        </div>
+        <button type="button" id="quiz-restart">Cek Lagi</button>
+      </div>
+    </section>
+
+    <!-- 3. Will You Be My Valentine? -->
+    <section id="section-valentine" class="panel">
+      <h2>😈 Will You Be My Valentine?</h2>
+      <div class="card valentine-card">
+        <p class="valentine-question">Mau jadi Valentine aku ga?</p>
+        <div id="valentine-buttons-wrap" class="valentine-buttons">
+          <button type="button" id="btn-yes" class="btn-yes">YES 💕</button>
+          <div id="valentine-no-zone" class="valentine-no-zone">
+            <button type="button" id="btn-no" class="btn-no" tabindex="-1">NO</button>
+          </div>
+        </div>
+        <div id="valentine-success" class="hidden">
+          <p class="success-text">Yeeeee! 💘💘💘 Aku sayang kamu!</p>
+          <div class="valentine-success-gifs">
+            <img src="assets/date-amor.gif" alt="" class="valentine-gif" />
+            <img src="assets/2.gif" alt="" class="valentine-gif" />
+          </div>
+        </div>
+      </div>
+      <div id="popup-yakin" class="popup-overlay hidden">
+        <div class="popup">
+          <p>Yakin nih? 🥺</p>
+          <button type="button" id="popup-close">Coba lagi...</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Puzzle Foto -->
+    <section id="section-puzzle" class="panel">
+      <h2>🧩 Puzzle Foto Romantis</h2>
+      <div id="puzzle-upload" class="card">
+        <p>Upload foto kalian, lalu susun puzzle 3×3!</p>
+        <input type="file" id="puzzle-file" accept="image/*" />
+        <button type="button" id="puzzle-start-btn" disabled>Buat Puzzle</button>
+      </div>
+      <div id="puzzle-game" class="hidden">
+        <p>Geser kepingan ke tempat yang benar. Klik dua keping untuk menukar.</p>
+        <div id="puzzle-board"></div>
+      </div>
+      <div id="puzzle-success" class="card result-card hidden">
+        <p class="puzzle-success-text">You Complete Me ❤️</p>
+      </div>
+    </section>
+
+    <!-- 5. Escape Room -->
+    <section id="section-escape" class="panel">
+      <h2>🔐 Escape Room - Unlock My Heart</h2>
+      <p class="escape-desc">Jawab tebakan Valentine untuk membuka kunci. Semua benar = hadiah!</p>
+      <div id="escape-start" class="card">
+        <button type="button" id="escape-start-btn">Mulai 🔓</button>
+      </div>
+      <div id="escape-game" class="hidden">
+        <p class="escape-progress" id="escape-progress"></p>
+        <div class="card">
+          <h3 id="escape-question"></h3>
+          <input type="text" id="escape-answer" placeholder="Jawaban..." />
+          <button type="button" id="escape-submit">Cek</button>
+        </div>
+      </div>
+      <div id="escape-success" class="card result-card hidden">
+        <h3>❤️ Heart Unlocked!</h3>
+        <div class="escape-unlock-gif">
+          <img src="assets/cat-cat-meme.png" alt="" class="escape-unlock-img" />
+        </div>
+        <p>Semua jawaban benar. Ini untuk kamu:</p>
+        <div id="escape-video-wrap">
+          <p class="video-placeholder">Tempat video confession (ganti URL video di pengaturan)</p>
+          <a id="escape-youtube-btn" href="#" target="_blank" rel="noopener" class="btn-youtube-watch hidden">▶ Tonton hadiah di YouTube (mulai 1:12)</a>
+          <iframe id="escape-video" title="Video confession" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <p class="video-unmute-hint">Video mulai otomatis (mute). Klik ikon speaker di video untuk nyalakan suara.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a href="https://www.youtube.com/watch?v=oGi2_MUZ_a4&autoplay=1" target="_blank" rel="noopener" class="btn-music-float" title="Putar musik">❤️</a>
+
+  <script src="app.js"></script>
+</body>
+</html>

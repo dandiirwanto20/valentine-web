@@ -1,0 +1,622 @@
+/* --- Variables (cerah & lucu) --- */
+:root {
+  --bg: #2d1525;
+  --card: #4a2842;
+  --card-border: #c45d8a;
+  --accent: #ff6b9d;
+  --accent-soft: #ffb8d0;
+  --gold: #ffd93d;
+  --text: #fff0f5;
+  --text-dim: #e8b4c8;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Quicksand', sans-serif;
+}
+
+/* --- Base --- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.bg-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse at 20% 80%, rgba(255, 107, 157, 0.25) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(255, 184, 208, 0.2) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 50%, rgba(255, 217, 61, 0.06) 0%, transparent 60%),
+              var(--bg);
+}
+
+.btn-music-float {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 10;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-music-float:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 16px rgba(255, 107, 157, 0.35);
+}
+
+/* --- Header & Nav --- */
+.site-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 1.5rem 1rem 1rem;
+}
+
+.site-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  margin: 0 0 0.25rem;
+  color: var(--accent-soft);
+}
+
+.site-header > p {
+  margin: 0 0 1rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.nav-tabs button {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.nav-tabs button:hover {
+  background: var(--card-border);
+  transform: scale(1.02);
+}
+
+/* --- Main & Panels --- */
+.main {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1rem;
+  padding-bottom: 3rem;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+  text-align: center;
+  color: var(--accent-soft);
+}
+
+/* --- Cards --- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.form-card label {
+  display: block;
+  margin: 0.75rem 0 0.25rem;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.form-card input[type="text"],
+.form-card input[type="date"],
+.form-card input[type="file"] {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  background: rgba(0,0,0,0.2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.form-card input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-card button,
+.card button {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, var(--accent), #e84a7a);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.form-card button:hover,
+.card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(255, 107, 157, 0.5);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Compatibility Result --- */
+.result-card {
+  text-align: center;
+}
+
+.love-score-wrap {
+  margin-bottom: 1rem;
+}
+
+.score-label {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.score-value {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  margin: 0.25rem 0;
+  color: var(--accent-soft);
+}
+
+.progress-wrap {
+  height: 12px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  border-radius: 999px;
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.result-card .reason {
+  font-style: italic;
+  color: var(--text-dim);
+  margin: 1rem 0;
+  padding: 0 0.5rem;
+}
+
+.compat-gifs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.compat-gifs .compat-gif {
+  max-width: 160px;
+  max-height: 160px;
+  width: auto;
+  height: auto;
+  border-radius: 0.75rem;
+  object-fit: contain;
+}
+
+.result-actions button {
+  margin-top: 0.5rem;
+  background: linear-gradient(135deg, #8b3d62, var(--card-border));
+}
+
+/* Confetti */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confetti-fall 3s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* --- Quiz --- */
+.quiz-progress,
+.escape-progress {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.quiz-card h3 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  background: rgba(0,0,0,0.2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.quiz-option:hover {
+  background: var(--card-border);
+  border-color: var(--accent);
+}
+
+.quiz-score-display {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--accent-soft);
+  margin: 0.5rem 0;
+}
+
+.quiz-score-label {
+  color: var(--text-dim);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.quiz-tips-wrap {
+  text-align: left;
+  margin: 1rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.quiz-tips-wrap h4 {
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+
+.quiz-tips-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.quiz-tips-list li {
+  margin-bottom: 0.5rem;
+}
+
+/* --- Valentine Game --- */
+.valentine-card {
+  text-align: center;
+  position: relative;
+  min-height: 200px;
+}
+
+.valentine-question {
+  font-size: 1.25rem;
+  margin: 0 0 1.5rem;
+}
+
+.valentine-buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1rem;
+  position: relative;
+  min-height: 160px;
+  padding: 0.5rem;
+}
+
+.btn-yes {
+  width: auto !important;
+  padding: 0.75rem 2rem !important;
+  font-size: 1.25rem !important;
+  background: linear-gradient(135deg, #2e7d32, #4caf50) !important;
+  transition: transform 0.2s !important;
+  border-radius: 0.5rem !important;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  align-self: center;
+}
+
+.valentine-no-zone {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 8rem;
+  min-height: 3rem;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-no {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  margin: 0 !important;
+  right: auto !important;
+  z-index: 1;
+  width: auto !important;
+  max-width: 5.5rem;
+  padding: 0.75rem 1.25rem !important;
+  font-size: 1rem !important;
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+  color: var(--text) !important;
+  background: linear-gradient(135deg, #5c2d42, var(--card-border)) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease-out;
+  pointer-events: none;
+  cursor: default !important;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.valentine-success .success-text {
+  font-size: 1.5rem;
+  color: var(--accent-soft);
+  margin: 0;
+  animation: pulse 0.6s ease;
+}
+
+.valentine-success-gifs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.valentine-success-gifs .valentine-gif {
+  max-width: 140px;
+  max-height: 140px;
+  width: auto;
+  height: auto;
+  border-radius: 0.75rem;
+  object-fit: contain;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.popup {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+  padding: 2rem;
+  text-align: center;
+  max-width: 90%;
+}
+
+.popup p {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.popup button {
+  margin-top: 0;
+}
+
+/* --- Puzzle --- */
+#puzzle-file {
+  margin: 0.5rem 0;
+}
+
+#puzzle-start-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#puzzle-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: 320px;
+  margin: 0 auto;
+  background: var(--card-border);
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.puzzle-cell {
+  aspect-ratio: 1;
+  background: var(--card);
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.puzzle-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.puzzle-cell.selected {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.puzzle-success-text {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--accent-soft);
+  margin: 0;
+  animation: pulse 0.6s ease;
+}
+
+/* --- Escape Room --- */
+.escape-desc {
+  text-align: center;
+  color: var(--text-dim);
+  margin: -0.5rem 0 1rem;
+  font-size: 0.95rem;
+}
+
+#escape-answer {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  margin: 0.5rem 0;
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  background: rgba(0,0,0,0.2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.escape-unlock-gif {
+  text-align: center;
+  margin: 1rem 0;
+}
+.escape-unlock-img {
+  max-width: 180px;
+  max-height: 180px;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+#escape-video-wrap {
+  margin-top: 1rem;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-placeholder {
+  padding: 2rem;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.btn-youtube-watch {
+  display: inline-block;
+  margin: 1rem 0;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, #c4302b, #e74c3c);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-youtube-watch:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(196, 48, 43, 0.5);
+}
+
+#escape-video {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: none;
+}
+
+#escape-video[src=""] {
+  display: none;
+}
+
+#share-canvas {
+  display: none;
+}
